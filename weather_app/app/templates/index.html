@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Search{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <h1 class="card-title text-center mb-4">
+                    <i class="wi wi-cloud-search"></i> Check the Weather
+                </h1>
+                
+                <form method="POST" action="{{ url_for('main.search') }}">
+                    <div class="mb-3">
+                        <label for="city" class="form-label fw-bold">Enter City Name</label>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-lg" 
+                            id="city" 
+                            name="city"
+                            placeholder="e.g., London, Paris, Tokyo..."
+                            required
+                            autocomplete="off"
+                        >
+                        <small class="text-muted">Enter at least 2 characters</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="wi wi-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <p class="text-muted">Try searching for cities like:</p>
+            <div class="mb-3">
+                <a href="{{ url_for('main.weather', city='London') }}" class="btn btn-outline-secondary btn-sm">London</a>
+                <a href="{{ url_for('main.weather', city='Paris') }}" class="btn btn-outline-secondary btn-sm">Paris</a>
+                <a href="{{ url_for('main.weather', city='Tokyo') }}" class="btn btn-outline-secondary btn-sm">Tokyo</a>
+                <a href="{{ url_for('main.weather', city='Sydney') }}" class="btn btn-outline-secondary btn-sm">Sydney</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

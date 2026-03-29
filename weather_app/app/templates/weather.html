@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Weather - {{ weather.city }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg weather-card">
+            <div class="card-body p-5">
+                <!-- City Header -->
+                <div class="text-center mb-4">
+                    <h1 class="card-title mb-1">{{ weather.city }}</h1>
+                    <p class="text-muted mb-0">{{ weather.country_code }}</p>
+                </div>
+
+                <!-- Weather Icon -->
+                <div class="text-center mb-4">
+                    <i class="wi {{ weather.icon_class }} weather-icon"></i>
+                </div>
+
+                <!-- Temperature -->
+                <div class="text-center mb-4">
+                    <div class="temperature">{{ weather.temp_f | int }}°F</div>
+                    <p class="text-muted">{{ weather.weather_description }}</p>
+                </div>
+
+                <!-- Details -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <div class="detail-label">Feels Like</div>
+                            <div class="detail-value">{{ weather.feels_like_f | int }}°F</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <div class="detail-label">UV Index</div>
+                            <div class="detail-value">{{ weather.uv_index }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary">
+                        <i class="wi wi-search"></i> Search Another City
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Attribution -->
+<div class="row justify-content-center mt-5">
+    <div class="col-lg-6">
+        <p class="text-center text-muted small">
+            Weather data provided by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
